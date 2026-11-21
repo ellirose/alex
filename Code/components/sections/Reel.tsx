@@ -1,10 +1,13 @@
 'use client';
 
 import Image from 'next/image';
-import { useEffect, useId, useRef } from 'react';
+import { useEffect, useId, useRef, useState } from 'react';
 import { useI18n } from '@/lib/i18n';
 import { d } from '@/lib/utils';
 import { TimelineCanvas } from '@/components/canvas/TimelineCanvas';
+import { ClipBin } from '@/components/reel/ClipBin';
+import { Monitor } from '@/components/reel/Monitor';
+import { clipsFor, type ClipCategory } from '@/lib/reel';
 import {
   IconArrow,
   IconFilm,
@@ -100,6 +103,29 @@ function Lens({ alt }: { alt: string }) {
 export function Reel() {
   const { t } = useI18n();
   const r = t.reel;
+  const [filter, setFilter] = useState<ClipCategory | 'all'>('all');
+  const [index, setIndex] = useState(0);
+  const [playing, setPlaying] = useState(false);
+  const monitor = useRef<HTMLElement>(null);
+  const clips = clipsFor(filter);
+
+  // Autoplay the showreel unless the visitor prefers reduced motion (then the play button waits for them).
+  useEffect(() => {
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) setPlaying(true);
+  }, []);
+
+  const pick = (i: number) => {
+    setIndex(i);
+    setPlaying(true);
+    const el = monitor.current;
+    if (!el) return;
+    const box = el.getBoundingClientRect();
+    if (box.top < 0 || box.bottom > window.innerHeight) {
+      const smooth = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      el.scrollIntoView({ behavior: smooth ? 'smooth' : 'auto', block: 'center' });
+    }
+  };
+
   return (
     <section id="reel" className="sheet tex-plaster">
       <div className="container-x py-28 lg:py-40">
@@ -130,35 +156,7 @@ export function Reel() {
 
         {/* Editing suite: program monitor + process, timeline beneath */}
         <div className="mt-24 grid gap-6 lg:grid-cols-12">
-          <figure data-reveal="mask" className="relative overflow-hidden rounded-[2rem] bg-[#22323F] p-3 shadow-lift lg:col-span-8">
-            <div className="relative aspect-video overflow-hidden rounded-[1.4rem] bg-ink">
-              <video
-                className="absolute inset-0 h-full w-full object-cover"
-                src="/media/ascensor-baron.webm"
-                poster="/media/ascensor-baron-poster.jpg"
-                autoPlay
-                muted
-                loop
-                playsInline
-                preload="metadata"
-                aria-label={r.monitorCaption}
-              />
-              {/* Title-safe guides */}
-              <span aria-hidden className="pointer-events-none absolute inset-[7%] rounded-md border border-white/35" />
-              <span aria-hidden className="pointer-events-none absolute inset-[12%] rounded-md border border-dashed border-white/25" />
-              <span className="absolute left-4 top-4 rounded-full bg-snow/92 px-3 py-1 text-xs font-extrabold uppercase tracking-[0.16em] text-ink">
-                PGM · {r.monitor}
-              </span>
-              <span className="absolute bottom-4 right-4 flex items-center gap-2 rounded-full bg-ink/80 px-3 py-1 text-xs font-bold text-snow backdrop-blur">
-                <span className="anim-blink size-2 rounded-full bg-coral" />
-                <RecTimer />
-              </span>
-            </div>
-            <figcaption className="flex items-center justify-between px-3 pb-1 pt-3 text-sm font-semibold text-snow/75">
-              <span>{r.monitorCaption}</span>
-              <span className="tabular-nums">HD · 16:9</span>
-            </figcaption>
-          </figure>
+          <Monitor ref={monitor} clips={clips} index={index} playing={playing} onIndex={setIndex} onPlaying={setPlaying} />
 
           <ol className="flex flex-col justify-between gap-3 lg:col-span-4">
             {r.process.map((p, i) => {
@@ -197,6 +195,17 @@ export function Reel() {
           <IconSparkle className="size-4 text-copper" />
           {r.timelineNote}
         </p>
+
+        <ClipBin
+          filter={filter}
+          clips={clips}
+          onAirSrc={clips[index]?.src ?? ''}
+          onFilter={(f) => {
+            setFilter(f);
+            setIndex(0);
+          }}
+          onPick={pick}
+        />
       </div>
     </section>
   );
