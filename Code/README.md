@@ -34,5 +34,4 @@ public/images/       Alex's portraits      public/media/  licensed Chilean photo
 ## Notes
 
 - Canvas pieces pause off-screen and render a still frame for `prefers-reduced-motion`.
-- The Motion section's video is fetched separately: `powershell -File scripts/fetch-video.ps1`.
-  Until then the program monitor shows the clip's poster frame.
+- Client video spots live in `public/video/<category>/` (MP4 + poster JPG); the list is in `lib/reel.ts`.

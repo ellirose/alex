@@ -66,10 +66,4 @@ export const MEDIA_CREDITS: { label: string; author: string; license: string; so
     license: 'CC BY 4.0',
     source: 'https://commons.wikimedia.org/wiki/File:Atacama_Desert_Panorama_(img_2303).jpg',
   },
-  {
-    label: 'Ascensor Barón, Valparaíso (video)',
-    author: 'Kimako Studio',
-    license: 'CC BY 3.0',
-    source: 'https://commons.wikimedia.org/wiki/File:Ascensor_Baron_video_vc.webm',
-  },
 ];
