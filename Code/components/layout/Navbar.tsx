@@ -6,7 +6,7 @@ import { cn } from '@/lib/utils';
 import { LanguageSwitcher } from '@/components/ui/LanguageSwitcher';
 import { Logo } from '@/components/ui/Logo';
 
-export const NAV_SECTIONS = ['about', 'expertise', 'experience', 'work', 'concepts', 'reel', 'toolkit'] as const;
+export const NAV_SECTIONS = ['work', 'concepts', 'reel', 'about', 'expertise', 'toolkit'] as const;
 type SectionId = (typeof NAV_SECTIONS)[number];
 
 export function Navbar() {

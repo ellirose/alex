@@ -4,10 +4,11 @@ import Image from 'next/image';
 import { useEffect, useId, useState } from 'react';
 import { useI18n } from '@/lib/i18n';
 import { LOCALES } from '@/lib/locales';
+import { PROJECTS } from '@/lib/projects';
 import { cn, d } from '@/lib/utils';
 import { AndesCanvas } from '@/components/canvas/AndesCanvas';
 import { Flag } from '@/components/ui/Flag';
-import { IconArrow, IconCode, IconDesign, IconGrowth, IconMotion, IconPlay } from '@/components/ui/Icons';
+import { IconArrow, IconBrain, IconCode, IconDesign, IconPhone, IconPlay } from '@/components/ui/Icons';
 
 function RingBadge({ text, label }: { text: string; label: string }) {
   const id = useId().replace(/:/g, '');
@@ -39,9 +40,9 @@ function RingBadge({ text, label }: { text: string; label: string }) {
 
 const BUBBLES = [
   { Icon: IconDesign, pos: '-right-7 top-[12%]', color: 'text-copper', delay: '0s', size: 'size-[4.75rem]' },
-  { Icon: IconMotion, pos: '-right-12 top-[44%]', color: 'text-pacific', delay: '-2.4s', size: 'size-[5.25rem]' },
+  { Icon: IconPhone, pos: '-right-12 top-[44%]', color: 'text-pacific', delay: '-2.4s', size: 'size-[5.25rem]' },
   { Icon: IconCode, pos: '-left-9 top-[58%]', color: 'text-coral', delay: '-4.1s', size: 'size-[4.5rem]' },
-  { Icon: IconGrowth, pos: 'right-[18%] -top-6', color: 'text-[#C99016]', delay: '-1.2s', size: 'size-16' },
+  { Icon: IconBrain, pos: 'right-[18%] -top-6', color: 'text-[#C99016]', delay: '-1.2s', size: 'size-16' },
 ];
 
 export function Hero() {
@@ -106,7 +107,7 @@ export function Hero() {
           <div className="absolute -left-36 bottom-[30%] z-10 w-60 rounded-[1.75rem] bg-snow/92 p-5 shadow-lift ring-1 ring-ink/5 backdrop-blur max-xl:hidden">
             <p className="text-[11px] font-extrabold uppercase tracking-[0.18em] text-slate">{h.metricLabel}</p>
             <div className="mt-2 flex items-end justify-between gap-3">
-              <span className="font-display text-5xl font-semibold leading-none text-copper">+29%</span>
+              <span className="font-display text-5xl font-semibold leading-none text-copper">{PROJECTS.length}</span>
               <span className="flex h-11 items-end gap-1" aria-hidden>
                 {[0.5, 0.7, 0.45, 0.85, 0.6, 1, 0.8].map((v, i) => (
                   <span
@@ -219,7 +220,7 @@ export function Hero() {
       <div className="absolute inset-x-0 bottom-[4.5rem] z-30 lg:bottom-[5.75rem]">
         <div className="mx-auto flex max-w-7xl items-center gap-5 px-5 sm:px-8 lg:px-12">
           <a
-            href="#about"
+            href="#work"
             aria-label={h.scroll}
             className="flex items-center gap-3 text-xs font-extrabold uppercase tracking-[0.24em] text-ink/70"
           >

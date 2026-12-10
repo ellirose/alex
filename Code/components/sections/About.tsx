@@ -2,7 +2,9 @@
 
 import Image from 'next/image';
 import { useId } from 'react';
+import { TOOL_COUNT } from '@/lib/data';
 import { useI18n } from '@/lib/i18n';
+import { PROJECTS } from '@/lib/projects';
 import { cn, d } from '@/lib/utils';
 import { Counter } from '@/components/motion/Counter';
 import { Flag } from '@/components/ui/Flag';
@@ -77,6 +79,13 @@ function PostcardStack({ caption, altWindow, altDesk }: { caption: string; altWi
   );
 }
 
+/** Figures for the 'at a glance' badges, in the dictionary's label order. */
+const GLANCE = [
+  { value: PROJECTS.length, suffix: '' },
+  { value: 10, suffix: '+' },
+  { value: Math.floor(TOOL_COUNT / 10) * 10, suffix: '+' },
+];
+
 const PATCHES = [
   { bg: 'bg-copper-soft', ring: 'border-copper/45' },
   { bg: 'bg-pacific-soft', ring: 'border-pacific/45' },
@@ -111,8 +120,8 @@ export function About() {
               <span className="h-px flex-1 border-t border-dashed border-ink/20" />
             </h3>
             <ul className="mt-8 grid grid-cols-3 gap-4 sm:gap-8">
-              {a.impact.map((m, i) => (
-                <li key={m.label} data-reveal="scale" style={d(i * 120)} className="group text-center">
+              {a.impact.map((label, i) => (
+                <li key={label} data-reveal="scale" style={d(i * 120)} className="group text-center">
                   <div
                     className={cn(
                       'relative mx-auto grid aspect-square w-full max-w-[190px] place-items-center rounded-full shadow-soft transition-transform duration-700 ease-out-expo group-hover:-rotate-6 group-hover:scale-[1.04]',
@@ -121,14 +130,13 @@ export function About() {
                   >
                     <span aria-hidden className={cn('absolute inset-[7px] rounded-full border-2 border-dashed', PATCHES[i].ring)} />
                     <Counter
-                      value={m.value}
-                      prefix={m.prefix}
-                      suffix={m.suffix}
+                      value={GLANCE[i].value}
+                      suffix={GLANCE[i].suffix}
                       className="relative font-display text-[clamp(1.7rem,4.2vw,3.4rem)] font-semibold leading-none tracking-tight text-ink"
                     />
                   </div>
                   <p className="mx-auto mt-4 max-w-[12rem] text-sm font-bold leading-snug text-ink/75 sm:text-[15px]">
-                    {m.label}
+                    {label}
                   </p>
                 </li>
               ))}

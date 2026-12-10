@@ -1,7 +1,7 @@
 # Alex Lynn Buntrock — Portfolio
 
-Next.js 15 (App Router) + Tailwind CSS 4 + TypeScript. A single-page portfolio in English, Brazilian
-Portuguese and Spanish, with a bright Chile-inspired design system.
+Next.js 15 (App Router) + Tailwind CSS 4 + TypeScript. A project-first, single-page portfolio in English,
+Brazilian Portuguese and Spanish, with a bright Chile-inspired design system.
 
 ```bash
 npm install
@@ -15,20 +15,23 @@ npm run build && npm start
 app/                 layout (fonts, i18n provider), page, globals.css (tokens, textures, shapes, motion)
 components/
   layout/            Navbar (active-section pill, progress bar, mobile sheet), Footer
-  sections/          Hero, About, Expertise, Experience, Work, Reel, Toolkit, Credentials
-  canvas/            useCanvas loop + AndesCanvas, TopoCanvas, ProjectCover, TimelineCanvas, ToolGlobe
+  sections/          Hero, Work (projects), Concepts (design gallery), Reel (video), About, Expertise, Toolkit (skills)
+  work/ reel/        Project lightbox; video monitor and clip bin
+  canvas/            useCanvas loop + AndesCanvas, TimelineCanvas, ToolSand
   motion/            RevealObserver, Counter, Tilt
-  ui/                Icons, Flag, Logo, LanguageSwitcher, SectionHeading
-lib/                 dictionaries (all copy, 3 languages), i18n context, data (tools, credits), random/noise helpers
-public/images/       Alex's portraits      public/media/  licensed Chilean photos & video (see CREDITS.md)
+  ui/                Icons, ToolIcon, Flag, Logo, LanguageSwitcher, SectionHeading
+lib/                 dictionaries (all copy, 3 languages), i18n context, data (skills, credits), projects, gallery,
+                     reel, toolIcons, random/noise helpers
+public/              images/ portraits · projects/ project showcases · work/ design gallery · video/ client spots
+                     media/ licensed photo (credited in the footer)
 ```
 
 ## Editing content
 
 - **Copy:** `lib/dictionaries.ts` — every string exists in `en`, `pt` and `es` (TypeScript enforces matching keys).
-- **Tools:** `lib/data.ts` → `TOOL_GROUPS`.
-- **Case-study imagery:** each case currently opens on generative Canvas art (`components/canvas/ProjectCover.tsx`).
-  To show real project screens, replace `<ProjectCover>` in `components/sections/Work.tsx` with a `next/image`.
+- **Projects:** `lib/projects.ts` (platform, tags, stack, image) + `work.items` in the dictionaries (title, summary, highlights).
+  The first project in the list is the featured one.
+- **Skills:** `lib/data.ts` → `TOOL_GROUPS`; every tool needs an icon in `lib/toolIcons.ts`.
 - **Language flags:** English → United States, Português → Brasil, Español → Chile (`lib/locales.ts`).
 
 ## Notes

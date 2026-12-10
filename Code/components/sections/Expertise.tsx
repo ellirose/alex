@@ -1,17 +1,29 @@
 'use client';
 
+import { galleryFor } from '@/lib/gallery';
 import { useI18n } from '@/lib/i18n';
+import { countFor } from '@/lib/projects';
+import { clipsFor } from '@/lib/reel';
 import { cn, d } from '@/lib/utils';
 import { Tilt } from '@/components/motion/Tilt';
-import { IconCode, IconDesign, IconGrowth, IconMotion, IconSparkle } from '@/components/ui/Icons';
+import { IconBrain, IconCode, IconDesign, IconPhone, IconSparkle } from '@/components/ui/Icons';
 import { SectionHeading } from '@/components/ui/SectionHeading';
+import { ToolIcon } from '@/components/ui/ToolIcon';
 
 const CARDS = [
-  { Icon: IconDesign, medal: 'bg-copper', text: 'text-copper', tag: 'bg-copper-soft/60' },
-  { Icon: IconMotion, medal: 'bg-pacific', text: 'text-pacific', tag: 'bg-pacific-soft/70' },
-  { Icon: IconGrowth, medal: 'bg-sun', text: 'text-[#B07D12]', tag: 'bg-sun-soft/70' },
-  { Icon: IconCode, medal: 'bg-coral', text: 'text-coral', tag: 'bg-coral-soft/70' },
+  { Icon: IconCode, medal: 'bg-copper', text: 'text-copper', tag: 'bg-copper-soft/60' },
+  { Icon: IconPhone, medal: 'bg-pacific', text: 'text-pacific', tag: 'bg-pacific-soft/70' },
+  { Icon: IconBrain, medal: 'bg-sun', text: 'text-[#B07D12]', tag: 'bg-sun-soft/70' },
+  { Icon: IconDesign, medal: 'bg-coral', text: 'text-coral', tag: 'bg-coral-soft/70' },
 ];
+
+/** Card stats come straight from the showcases, so they stay in step with the content. */
+const STATS = [
+  countFor('web'),
+  countFor('mobile'),
+  countFor('ai'),
+  galleryFor('all').length + clipsFor('all').length,
+].map((n) => String(n).padStart(2, '0'));
 
 export function Expertise() {
   const { t } = useI18n();
@@ -40,14 +52,20 @@ export function Expertise() {
                       </h3>
                       <p className="mt-4 text-[1.05rem] leading-relaxed text-slate">{item.body}</p>
                       <ul className="mt-6 flex flex-wrap gap-2">
-                        {item.tags.map((tag) => (
-                          <li key={tag} className={cn('rounded-full px-3 py-1 text-sm font-bold text-ink/80', c.tag)}>
-                            {tag}
+                        {item.tools.map((tool) => (
+                          <li
+                            key={tool}
+                            className={cn('flex items-center gap-1.5 rounded-full py-1 pl-1.5 pr-3 text-sm font-bold text-ink/80', c.tag)}
+                          >
+                            <span className="grid size-6 place-items-center rounded-full bg-snow">
+                              <ToolIcon name={tool} className="size-4" />
+                            </span>
+                            {tool}
                           </li>
                         ))}
                       </ul>
                       <div className="mt-auto flex items-baseline gap-3 border-t border-dashed border-ink/15 pt-6">
-                        <span className={cn('font-display text-4xl font-semibold leading-none', c.text)}>{item.stat}</span>
+                        <span className={cn('font-display text-4xl font-semibold leading-none', c.text)}>{STATS[i]}</span>
                         <span className="text-sm font-bold uppercase leading-tight tracking-[0.12em] text-slate">
                           {item.statLabel}
                         </span>
