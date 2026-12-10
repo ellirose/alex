@@ -111,6 +111,18 @@ export const TOOL_ICONS: Record<string, ToolIconSpec> = {
   "Agile": {"kind":"glyph","d":"M20 12a8 8 0 0 1-14.3 4.9M4 12a8 8 0 0 1 14.3-4.9M18.5 3.5v3.8h-3.8M5.5 20.5v-3.8h3.8","color":"#4A5868"},
   "Cloud Hosting": {"kind":"glyph","d":"M7 17a4.5 4.5 0 0 1-.7-8.95A6 6 0 0 1 17.8 7.6 4.7 4.7 0 0 1 17.5 17H7ZM9 13h6","color":"#4A5868"},
   "Performance Monitoring": {"kind":"glyph","d":"M3 12h4l2-5 4 10 2-5h6","color":"#4A5868"},
+  "Brand Identity": {"kind":"glyph","d":"M3.5 3.5h7l9.5 9.5-7 7-9.5-9.5v-7ZM6.5 7.5a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0-3 0","color":"#7A6A9B"},
+  "Logo Design": {"kind":"glyph","d":"M12 3l6 7-6 11-6-11 6-7ZM12 3v7.5M10.5 12a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0-3 0","color":"#7A6A9B"},
+  "Typography": {"kind":"glyph","d":"M4 7V4h16v3M12 4v16M8.5 20h7","color":"#7A6A9B"},
+  "Poster & Editorial Design": {"kind":"glyph","d":"M5 3h14v18H5ZM8 6.5h8M8 9.5h5M8 13h8v5H8Z","color":"#7A6A9B"},
+  "UI/UX Design": {"kind":"glyph","d":"M3 4h18v16H3ZM3 8h18M6 11h5v6H6ZM13.5 11H18M13.5 14H18M13.5 17H16","color":"#7A6A9B"},
+  "Apparel Design": {"kind":"glyph","d":"M8.5 3.5 4 6l-1.5 4.5 3.5 1.5v8.5h12V12l3.5-1.5L20 6l-4.5-2.5c-.5 1.5-2 2.5-3.5 2.5s-3-1-3.5-2.5Z","color":"#7A6A9B"},
+  "Video Editing": {"kind":"glyph","d":"M3 5h18v14H3ZM3 15h18M8 15v4M13 15v4M10.5 7.5v4.5l3.8-2.25-3.8-2.25Z","color":"#35607A"},
+  "Motion Graphics": {"kind":"glyph","d":"M4 18c4 0 5-12 9-12s5 6 7 6M2.5 18 4 16.5 5.5 18 4 19.5ZM18.5 12 20 10.5l1.5 1.5-1.5 1.5Z","color":"#35607A"},
+  "Color Grading": {"kind":"glyph","d":"M7.5 9a4.5 4.5 0 1 0 9 0a4.5 4.5 0 1 0-9 0M4 15a4.5 4.5 0 1 0 9 0a4.5 4.5 0 1 0-9 0M11 15a4.5 4.5 0 1 0 9 0a4.5 4.5 0 1 0-9 0","color":"#35607A"},
+  "Sound Design": {"kind":"glyph","d":"M3.5 11v2M7 8v8M10.5 4v16M14 7v10M17.5 9.5v5M21 11v2","color":"#35607A"},
+  "Storyboarding": {"kind":"glyph","d":"M3 4h7.5v7H3ZM13.5 4H21v7h-7.5ZM3 14h7.5v6H3ZM13.5 14H21v6h-7.5Z","color":"#35607A"},
+  "Social Video": {"kind":"glyph","d":"M7 2.5h10a1 1 0 0 1 1 1v17a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1v-17a1 1 0 0 1 1-1ZM10.5 9v6l5-3-5-3Z","color":"#35607A"},
 };
 
 /** The colour a tool's icon reads as (used for particles and accents). */

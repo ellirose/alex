@@ -15,7 +15,7 @@ export const COLORS = {
   coral: '#D9705C',
 } as const;
 
-export type GroupId = 'web' | 'frontend' | 'backend' | 'data' | 'ai' | 'chatbots' | 'tools' | 'mobile' | 'design';
+export type GroupId = 'web' | 'frontend' | 'backend' | 'data' | 'ai' | 'chatbots' | 'tools' | 'mobile' | 'graphic' | 'video';
 
 export type ToolGroup = {
   id: GroupId;
@@ -87,9 +87,20 @@ export const TOOL_GROUPS: ToolGroup[] = [
     ],
   },
   {
-    id: 'design',
+    id: 'graphic',
     color: '#7A6A9B',
-    tools: ['Figma', 'Photoshop', 'Illustrator', 'InDesign', 'Canva Pro', 'Premiere Pro', 'After Effects', 'DaVinci Resolve', 'Audition'],
+    tools: [
+      'Figma', 'Photoshop', 'Illustrator', 'InDesign', 'Canva Pro',
+      'Brand Identity', 'Logo Design', 'Typography', 'Poster & Editorial Design', 'UI/UX Design', 'Apparel Design',
+    ],
+  },
+  {
+    id: 'video',
+    color: '#35607A',
+    tools: [
+      'Premiere Pro', 'After Effects', 'DaVinci Resolve', 'Audition',
+      'Video Editing', 'Motion Graphics', 'Color Grading', 'Sound Design', 'Storyboarding', 'Social Video',
+    ],
   },
 ];
 

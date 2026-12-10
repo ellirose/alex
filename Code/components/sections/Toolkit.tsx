@@ -11,6 +11,7 @@ import {
   IconCode,
   IconDatabase,
   IconDesign,
+  IconFilm,
   IconHand,
   IconLayers,
   IconPhone,
@@ -30,7 +31,8 @@ const GROUP_ICONS: Record<GroupId, typeof IconCode> = {
   chatbots: IconChat,
   tools: IconWrench,
   mobile: IconPhone,
-  design: IconDesign,
+  graphic: IconDesign,
+  video: IconFilm,
 };
 
 /**
