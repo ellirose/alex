@@ -5,12 +5,33 @@ import { TOOL_GROUPS, type GroupId } from '@/lib/data';
 import { useI18n } from '@/lib/i18n';
 import { cn, d } from '@/lib/utils';
 import { ToolSand } from '@/components/canvas/ToolSand';
-import { IconCode, IconDesign, IconGlobe, IconGrowth, IconHand, IconLayers, IconMotion, IconToolkit } from '@/components/ui/Icons';
+import {
+  IconBrain,
+  IconChat,
+  IconCode,
+  IconDatabase,
+  IconDesign,
+  IconHand,
+  IconLayers,
+  IconPhone,
+  IconServer,
+  IconToolkit,
+  IconWrench,
+} from '@/components/ui/Icons';
 import { SectionHeading } from '@/components/ui/SectionHeading';
 import { ToolIcon } from '@/components/ui/ToolIcon';
 
-const GROUP_ICONS = { design: IconDesign, video: IconMotion, web: IconCode, marketing: IconGrowth, ops: IconLayers };
-const ALL_COLOR = '#1E2B3A';
+const GROUP_ICONS: Record<GroupId, typeof IconCode> = {
+  web: IconCode,
+  frontend: IconLayers,
+  backend: IconServer,
+  data: IconDatabase,
+  ai: IconBrain,
+  chatbots: IconChat,
+  tools: IconWrench,
+  mobile: IconPhone,
+  design: IconDesign,
+};
 
 /**
  * Grainy "sand" dissolve for the tool cards: a displacement filter driven by fine noise
@@ -18,7 +39,7 @@ const ALL_COLOR = '#1E2B3A';
  * Runs the first time the list scrolls into view and on every filter change.
  */
 function useSandDissolve(trigger: unknown) {
-  const target = useRef<HTMLUListElement>(null);
+  const target = useRef<HTMLDivElement>(null);
   const map = useRef<SVGFEDisplacementMapElement>(null);
   const seen = useRef(false);
   const id = `sand-${useId().replace(/:/g, '')}`;
@@ -73,19 +94,15 @@ function useSandDissolve(trigger: unknown) {
 export function Toolkit() {
   const { t } = useI18n();
   const k = t.toolkit;
-  const [active, setActive] = useState<GroupId | null>('design');
+  const [active, setActive] = useState<GroupId>('web');
   const sand = useSandDissolve(active);
 
-  const tools = active
-    ? (TOOL_GROUPS.find((g) => g.id === active)?.tools ?? [])
-    : TOOL_GROUPS.flatMap((g) => g.tools);
-  const accent = active ? TOOL_GROUPS.find((g) => g.id === active)!.color : ALL_COLOR;
-  const CenterIcon = active ? GROUP_ICONS[active] : IconGlobe;
-
-  const tabs: { id: GroupId | null; label: string; color: string }[] = [
-    { id: null, label: k.all, color: ALL_COLOR },
-    ...TOOL_GROUPS.map((g) => ({ id: g.id, label: k.groups[g.id], color: g.color })),
-  ];
+  const group = TOOL_GROUPS.find((g) => g.id === active)!;
+  const tools = group.tools;
+  const accent = group.color;
+  const CenterIcon = GROUP_ICONS[active];
+  // Mobile splits into platforms; every other group is one list.
+  const sections = group.subgroups?.map((s) => ({ label: k.platforms[s.id], tools: s.tools })) ?? [{ label: '', tools }];
 
   return (
     <section id="toolkit" className="sheet tex-grid">
@@ -105,7 +122,7 @@ export function Toolkit() {
               {/* Centre medallion: the active discipline and how many tools it holds. */}
               <div className="pointer-events-none absolute left-1/2 top-1/2 size-[19%] -translate-x-1/2 -translate-y-1/2">
                 <div
-                  key={active ?? 'all'}
+                  key={active}
                   className="chip-in grid size-full place-items-center rounded-full bg-snow/90 shadow-soft ring-1 ring-ink/5 backdrop-blur"
                 >
                   <span className="flex flex-col items-center gap-0.5">
@@ -134,44 +151,62 @@ export function Toolkit() {
               style={d(220)}
               className="mt-10 flex flex-wrap gap-1.5 rounded-[1.75rem] bg-snow/85 p-2 shadow-soft ring-1 ring-ink/5"
             >
-              {tabs.map((tab) => {
-                const sel = tab.id === active;
-                const Icon = tab.id ? GROUP_ICONS[tab.id] : IconGlobe;
+              {TOOL_GROUPS.map((g) => {
+                const sel = g.id === active;
+                const Icon = GROUP_ICONS[g.id];
                 return (
                   <button
-                    key={tab.id ?? 'all'}
+                    key={g.id}
                     type="button"
                     role="tab"
                     aria-selected={sel}
-                    onClick={() => setActive(tab.id)}
+                    onClick={() => setActive(g.id)}
                     className={cn(
-                      'flex items-center gap-2 rounded-full px-4 py-2.5 text-[15px] font-bold transition-all duration-500 ease-out-expo',
+                      'flex items-center gap-2 rounded-full px-3.5 py-2 text-[14px] font-bold transition-all duration-500 ease-out-expo',
                       sel ? 'text-snow shadow-soft' : 'text-ink/75 hover:bg-sand',
                     )}
-                    style={sel ? { backgroundColor: tab.color } : undefined}
+                    style={sel ? { backgroundColor: g.color } : undefined}
                   >
                     <Icon className="size-5" />
-                    {tab.label}
+                    {k.groups[g.id]}
                   </button>
                 );
               })}
             </div>
 
             {sand.filter}
-            <ul ref={sand.target} key={active ?? 'all'} role="tabpanel" className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3">
-              {tools.map((name, i) => (
-                <li
-                  key={name}
-                  className="chip-in flex items-center gap-3 rounded-2xl bg-snow p-2.5 pr-4 shadow-soft ring-1 ring-ink/5"
-                  style={d(i * 35)}
-                >
-                  <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-paper ring-1 ring-ink/5">
-                    <ToolIcon name={name} className="size-6" />
-                  </span>
-                  <span className="text-[15px] font-bold leading-tight">{name}</span>
-                </li>
-              ))}
-            </ul>
+            <div ref={sand.target} key={active} role="tabpanel" aria-label={k.titles[active]} className="mt-8">
+              <div className="flex items-baseline justify-between gap-4 border-b border-dashed border-ink/15 pb-3">
+                <h3 className="font-display text-[1.6rem] font-medium leading-tight tracking-tight">{k.titles[active]}</h3>
+                <span className="shrink-0 text-sm font-extrabold tabular-nums" style={{ color: accent }}>
+                  {String(tools.length).padStart(2, '0')} {k.skills}
+                </span>
+              </div>
+              {sections.map((sec, si) => {
+                const offset = sections.slice(0, si).reduce((n, x) => n + x.tools.length, 0);
+                return (
+                  <div key={sec.label || 'all'} className="mt-5">
+                    {sec.label && (
+                      <p className="mb-3 text-xs font-extrabold uppercase tracking-[0.2em] text-slate">{sec.label}</p>
+                    )}
+                    <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+                      {sec.tools.map((name, i) => (
+                        <li
+                          key={name}
+                          className="chip-in flex items-center gap-3 rounded-2xl bg-snow p-2.5 pr-3 shadow-soft ring-1 ring-ink/5"
+                          style={d((offset + i) * 35)}
+                        >
+                          <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-paper ring-1 ring-ink/5">
+                            <ToolIcon name={name} className="size-6" />
+                          </span>
+                          <span className="text-[15px] font-bold leading-tight">{name}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                );
+              })}
+            </div>
           </div>
         </div>
       </div>

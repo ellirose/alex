@@ -40,6 +40,13 @@ function drawIcon(g: CanvasRenderingContext2D, spec: ToolIconSpec, size: number)
   if (spec.kind === 'path') {
     g.fillStyle = spec.color;
     g.fill(new Path2D(spec.d));
+  } else if (spec.kind === 'glyph') {
+    // Line glyphs get a heavier stroke so enough grains land on them to read in sand.
+    g.strokeStyle = spec.color;
+    g.lineWidth = 2.6;
+    g.lineCap = 'round';
+    g.lineJoin = 'round';
+    g.stroke(new Path2D(spec.d));
   } else {
     // In sand, a solid tile reads as a blob, so draw it as an outlined tile with bold letters.
     const solid = spec.fg.toUpperCase() === '#FFFFFF';
@@ -50,7 +57,7 @@ function drawIcon(g: CanvasRenderingContext2D, spec: ToolIconSpec, size: number)
     else g.roundRect(1.2, 1.2, 21.6, 21.6, 4.5);
     g.stroke();
     g.fillStyle = spec.bg;
-    g.font = bodyFont(800, spec.text.length > 1 ? 12.5 : 15);
+    g.font = bodyFont(800, spec.text.length > 2 ? 9.5 : spec.text.length > 1 ? 12.5 : 15);
     g.textAlign = 'center';
     g.textBaseline = 'middle';
     g.fillText(spec.text, 12, 13);

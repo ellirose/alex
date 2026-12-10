@@ -62,6 +62,56 @@ export const IconLayers = (p: P) => (
   </svg>
 );
 
+export const IconPhone = (p: P) => (
+  <svg viewBox="0 0 48 48" {...line(p, 2.2)}>
+    <rect x="12" y="4" width="24" height="40" rx="7" fill="currentColor" fillOpacity=".22" stroke="none" />
+    <rect x="12" y="4" width="24" height="40" rx="7" />
+    <path d="M20 9.5h8M21 38h6" />
+    <path d="M18 18h12M18 24h8M18 30h10" strokeOpacity=".7" />
+  </svg>
+);
+
+export const IconServer = (p: P) => (
+  <svg viewBox="0 0 48 48" {...line(p, 2.2)}>
+    <rect x="6" y="7" width="36" height="14" rx="5" fill="currentColor" fillOpacity=".22" stroke="none" />
+    <rect x="6" y="7" width="36" height="14" rx="5" />
+    <rect x="6" y="27" width="36" height="14" rx="5" />
+    <circle cx="13" cy="14" r="1.6" fill="currentColor" />
+    <circle cx="13" cy="34" r="1.6" fill="currentColor" />
+    <path d="M22 14h13M22 34h13" />
+  </svg>
+);
+
+export const IconDatabase = (p: P) => (
+  <svg viewBox="0 0 48 48" {...line(p, 2.2)}>
+    <ellipse cx="24" cy="11" rx="15" ry="6" fill="currentColor" fillOpacity=".22" stroke="none" />
+    <ellipse cx="24" cy="11" rx="15" ry="6" />
+    <path d="M9 11v26c0 3.3 6.7 6 15 6s15-2.7 15-6V11M9 24c0 3.3 6.7 6 15 6s15-2.7 15-6" />
+  </svg>
+);
+
+export const IconBrain = (p: P) => (
+  <svg viewBox="0 0 48 48" {...line(p, 2.2)}>
+    <path d="M24 9v30M24 9a6 6 0 0 0-11 3 6 6 0 0 0-5 9 6 6 0 0 0 2 9 6 6 0 0 0 8 7 6 6 0 0 0 6 2M24 9a6 6 0 0 1 11 3 6 6 0 0 1 5 9 6 6 0 0 1-2 9 6 6 0 0 1-8 7 6 6 0 0 1-6 2" fill="currentColor" fillOpacity=".22" />
+    <path d="M17 19c2 0 3.5 1.5 3.5 3.5M31 19c-2 0-3.5 1.5-3.5 3.5M15 29h5M28 29h5" />
+  </svg>
+);
+
+export const IconChat = (p: P) => (
+  <svg viewBox="0 0 48 48" {...line(p, 2.2)}>
+    <path d="M8 9h32a3 3 0 0 1 3 3v19a3 3 0 0 1-3 3H22l-9 7v-7H8a3 3 0 0 1-3-3V12a3 3 0 0 1 3-3Z" fill="currentColor" fillOpacity=".22" />
+    <circle cx="16" cy="21.5" r="1.8" fill="currentColor" />
+    <circle cx="24" cy="21.5" r="1.8" fill="currentColor" />
+    <circle cx="32" cy="21.5" r="1.8" fill="currentColor" />
+  </svg>
+);
+
+export const IconWrench = (p: P) => (
+  <svg viewBox="0 0 48 48" {...line(p, 2.2)}>
+    <path d="M29 6a11 11 0 0 0-10 15.5L6.5 34a4.6 4.6 0 0 0 6.5 6.5L25.5 28A11 11 0 0 0 41 18l-6.5 6.5L28 22l-1.5-6.5L33 9a11 11 0 0 0-4-3Z" fill="currentColor" fillOpacity=".22" />
+  </svg>
+);
+
 /* ---------------- Interface icons (24 grid) ---------------- */
 
 export const IconArrow = (p: P) => (

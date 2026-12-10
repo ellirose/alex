@@ -1,4 +1,4 @@
-/** Language-independent content: tools, colours and media credits. */
+/** Language-independent content: skills, colours and media credits. */
 
 export const COLORS = {
   ink: '#1E2B3A',
@@ -15,51 +15,92 @@ export const COLORS = {
   coral: '#D9705C',
 } as const;
 
-export type GroupId = 'design' | 'video' | 'web' | 'marketing' | 'ops';
+export type GroupId = 'web' | 'frontend' | 'backend' | 'data' | 'ai' | 'chatbots' | 'tools' | 'mobile' | 'design';
 
-export const TOOL_GROUPS: { id: GroupId; color: string; tools: string[] }[] = [
-  { id: 'design', color: COLORS.copper, tools: ['Figma', 'Photoshop', 'Illustrator', 'InDesign', 'Canva Pro'] },
-  { id: 'video', color: COLORS.pacific, tools: ['Premiere Pro', 'After Effects', 'DaVinci Resolve', 'Audition'] },
+export type ToolGroup = {
+  id: GroupId;
+  color: string;
+  tools: string[];
+  /** Optional split of `tools` into labelled platforms (keys into the toolkit dictionary's `platforms`). */
+  subgroups?: { id: 'ios' | 'android' | 'cross'; tools: string[] }[];
+};
+
+const MOBILE = {
+  ios: ['Swift', 'SwiftUI', 'UIKit', 'Xcode'],
+  android: ['Kotlin', 'Java', 'Android SDK', 'Android Studio'],
+  cross: ['React Native', 'Flutter (Dart)', 'Expo'],
+};
+
+export const TOOL_GROUPS: ToolGroup[] = [
   {
     id: 'web',
-    color: '#C99016',
-    tools: ['HTML5', 'CSS3', 'JavaScript', 'TypeScript', 'React', 'Next.js', 'Tailwind CSS', 'WordPress', 'Git'],
+    color: COLORS.copper,
+    tools: ['HTML5', 'CSS3', 'JavaScript', 'TypeScript', 'Responsive Design', 'Web Security', 'Performance Optimization'],
   },
   {
-    id: 'marketing',
-    color: COLORS.coral,
-    tools: ['GA4', 'Tag Manager', 'Search Console', 'Looker Studio', 'Google Ads', 'Meta Ads', 'HubSpot'],
+    id: 'frontend',
+    color: COLORS.pacific,
+    tools: ['React.js', 'Next.js', 'Vue.js', 'Nuxt.js', 'Tailwind CSS', 'UX/UI Integration', 'Jest (Testing)'],
   },
-  { id: 'ops', color: '#5B7FA6', tools: ['Notion', 'Trello', 'Jira', 'Excel', 'PowerPoint', 'Google Workspace'] },
+  {
+    id: 'backend',
+    color: '#3F7F63',
+    tools: [
+      'Node.js', 'Express.js', 'NestJS', 'PHP', 'Laravel', 'Python', 'Django', 'FastAPI',
+      'REST', 'GraphQL', 'SOAP', 'Authentication (JWT/OAuth)',
+    ],
+  },
+  {
+    id: 'data',
+    color: '#5B7FA6',
+    tools: [
+      'MySQL', 'MongoDB', 'PostgreSQL', 'Redis', 'Firebase', 'Supabase', 'AWS',
+      'Vercel', 'Netlify', 'Docker', 'CI/CD', 'Serverless', 'Caching',
+    ],
+  },
+  {
+    id: 'ai',
+    color: '#A0526E',
+    tools: [
+      'TensorFlow', 'PyTorch', 'OpenAI API', 'ChatGPT', 'LangChain', 'LlamaIndex', 'Hugging Face', 'RAG',
+      'Vector Databases', 'Multi-Agent Systems', 'Prompt Engineering', 'Context Memory', 'n8n', 'Zapier', 'Make', 'Automation',
+    ],
+  },
+  {
+    id: 'chatbots',
+    color: COLORS.coral,
+    tools: ['Dialogflow', 'Rasa', 'Botpress', 'Stripe', 'Webhooks', 'API Integration', 'ERP', 'CRM'],
+  },
+  {
+    id: 'tools',
+    color: COLORS.slate,
+    tools: ['Git', 'GitHub', 'DevOps', 'Agile', 'Cloud Hosting', 'Performance Monitoring'],
+  },
+  {
+    id: 'mobile',
+    color: '#C99016',
+    tools: [...MOBILE.ios, ...MOBILE.android, ...MOBILE.cross],
+    subgroups: [
+      { id: 'ios', tools: MOBILE.ios },
+      { id: 'android', tools: MOBILE.android },
+      { id: 'cross', tools: MOBILE.cross },
+    ],
+  },
+  {
+    id: 'design',
+    color: '#7A6A9B',
+    tools: ['Figma', 'Photoshop', 'Illustrator', 'InDesign', 'Canva Pro', 'Premiere Pro', 'After Effects', 'DaVinci Resolve', 'Audition'],
+  },
 ];
 
-/** City imagery for the journey timeline, in the same order as the roles. */
-export const CITY_PHOTOS = ['/media/santiago.jpg', '/media/valparaiso.jpg', '/media/concepcion.jpg'];
+/** Every distinct skill in the toolkit. */
+export const TOOL_COUNT = new Set(TOOL_GROUPS.flatMap((g) => g.tools)).size;
 
 /**
- * Third-party media used on the site (all from Wikimedia Commons).
- * Keep this list in sync with CREDITS.md — attribution is a licence requirement.
+ * Third-party media used on the site (from Wikimedia Commons).
+ * Attribution is a licence requirement: keep this list in sync with what the site shows.
  */
 export const MEDIA_CREDITS: { label: string; author: string; license: string; source: string }[] = [
-  {
-    label: 'Santiago de Chile, desde Cerro San Cristóbal',
-    author: 'Omnespsx (D•ES)',
-    license: 'CC BY-SA 4.0',
-    source: 'https://commons.wikimedia.org/wiki/File:Santiago_de_Chile,_Desde_Cerro_San_Crist%C3%B3bal_(cropped).jpg',
-  },
-  {
-    label: 'Casa en calle Miramar, Cerro Alegre, Valparaíso',
-    author: 'Carlos Figueroa Rojas',
-    license: 'CC BY-SA 4.0',
-    source:
-      'https://commons.wikimedia.org/wiki/File:Casa_en_calle_Miramar,_Cerro_Alegre,_Valpara%C3%ADso_20201102_93.jpg',
-  },
-  {
-    label: 'Concepción and the Biobío River',
-    author: 'Paul Edmonds',
-    license: 'Public domain',
-    source: 'https://commons.wikimedia.org/wiki/File:Concepcion_and_the_Biobio_River.jpg',
-  },
   {
     label: 'Atacama Desert Panorama',
     author: 'D. Schreiner and S. Degezelle / ESO',
