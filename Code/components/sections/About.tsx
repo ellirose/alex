@@ -2,9 +2,10 @@
 
 import Image from 'next/image';
 import { useId } from 'react';
-import { TOOL_COUNT } from '@/lib/data';
+import { galleryFor } from '@/lib/gallery';
 import { useI18n } from '@/lib/i18n';
 import { PROJECTS } from '@/lib/projects';
+import { clipsFor } from '@/lib/reel';
 import { cn, d } from '@/lib/utils';
 import { Counter } from '@/components/motion/Counter';
 import { Flag } from '@/components/ui/Flag';
@@ -80,10 +81,11 @@ function PostcardStack({ caption, altWindow, altDesk }: { caption: string; altWi
 }
 
 /** Figures for the 'at a glance' badges, in the dictionary's label order. */
+/** One figure per role: development, graphic design, video production. */
 const GLANCE = [
   { value: PROJECTS.length, suffix: '' },
-  { value: 10, suffix: '+' },
-  { value: Math.floor(TOOL_COUNT / 10) * 10, suffix: '+' },
+  { value: galleryFor('all').length, suffix: '' },
+  { value: clipsFor('all').length, suffix: '' },
 ];
 
 const PATCHES = [

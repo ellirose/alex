@@ -41,7 +41,7 @@ export function Logo({ tagline, className, size = 'md' }: { tagline: string; cla
         <span
           className={cn(
             'block font-bold uppercase text-copper',
-            xl ? 'mt-3 text-sm tracking-[0.32em]' : 'mt-1 text-[9px] tracking-[0.2em] sm:text-[10px] sm:tracking-[0.28em]',
+            xl ? 'mt-3 text-sm tracking-[0.32em]' : 'mt-1 text-[10px] tracking-[0.28em] max-sm:hidden',
           )}
         >
           {tagline}

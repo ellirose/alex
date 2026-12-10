@@ -8,7 +8,7 @@ import { PROJECTS } from '@/lib/projects';
 import { cn, d } from '@/lib/utils';
 import { AndesCanvas } from '@/components/canvas/AndesCanvas';
 import { Flag } from '@/components/ui/Flag';
-import { IconArrow, IconBrain, IconCode, IconDesign, IconPhone, IconPlay } from '@/components/ui/Icons';
+import { IconArrow, IconBrain, IconCode, IconDesign, IconFilm, IconPlay } from '@/components/ui/Icons';
 
 function RingBadge({ text, label }: { text: string; label: string }) {
   const id = useId().replace(/:/g, '');
@@ -40,7 +40,7 @@ function RingBadge({ text, label }: { text: string; label: string }) {
 
 const BUBBLES = [
   { Icon: IconDesign, pos: '-right-7 top-[12%]', color: 'text-copper', delay: '0s', size: 'size-[4.75rem]' },
-  { Icon: IconPhone, pos: '-right-12 top-[44%]', color: 'text-pacific', delay: '-2.4s', size: 'size-[5.25rem]' },
+  { Icon: IconFilm, pos: '-right-12 top-[44%]', color: 'text-pacific', delay: '-2.4s', size: 'size-[5.25rem]' },
   { Icon: IconCode, pos: '-left-9 top-[58%]', color: 'text-coral', delay: '-4.1s', size: 'size-[4.5rem]' },
   { Icon: IconBrain, pos: 'right-[18%] -top-6', color: 'text-[#C99016]', delay: '-1.2s', size: 'size-16' },
 ];
@@ -144,8 +144,14 @@ export function Hero() {
             )}
           </div>
 
-          <p data-reveal style={d(60)} className="mt-7 text-sm font-extrabold uppercase tracking-[0.24em] text-copper">
-            {h.kicker}
+          <p data-reveal style={d(60)} className="mt-7 max-w-[40rem] text-sm font-extrabold uppercase tracking-[0.24em] text-copper">
+            {/* Keep each role on one line; the list wraps only between roles. */}
+            {h.kicker.split(' · ').map((role, i) => (
+              <span key={role}>
+                {i > 0 && ' · '}
+                <span className="whitespace-nowrap">{role}</span>
+              </span>
+            ))}
           </p>
 
           <h1

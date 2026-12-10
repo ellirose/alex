@@ -6,24 +6,19 @@ import { countFor } from '@/lib/projects';
 import { clipsFor } from '@/lib/reel';
 import { cn, d } from '@/lib/utils';
 import { Tilt } from '@/components/motion/Tilt';
-import { IconBrain, IconCode, IconDesign, IconPhone, IconSparkle } from '@/components/ui/Icons';
+import { IconBrain, IconCode, IconDesign, IconFilm, IconSparkle } from '@/components/ui/Icons';
 import { SectionHeading } from '@/components/ui/SectionHeading';
 import { ToolIcon } from '@/components/ui/ToolIcon';
 
 const CARDS = [
   { Icon: IconCode, medal: 'bg-copper', text: 'text-copper', tag: 'bg-copper-soft/60' },
-  { Icon: IconPhone, medal: 'bg-pacific', text: 'text-pacific', tag: 'bg-pacific-soft/70' },
   { Icon: IconBrain, medal: 'bg-sun', text: 'text-[#B07D12]', tag: 'bg-sun-soft/70' },
   { Icon: IconDesign, medal: 'bg-coral', text: 'text-coral', tag: 'bg-coral-soft/70' },
+  { Icon: IconFilm, medal: 'bg-pacific', text: 'text-pacific', tag: 'bg-pacific-soft/70' },
 ];
 
 /** Card stats come straight from the showcases, so they stay in step with the content. */
-const STATS = [
-  countFor('web'),
-  countFor('mobile'),
-  countFor('ai'),
-  galleryFor('all').length + clipsFor('all').length,
-].map((n) => String(n).padStart(2, '0'));
+const STATS = [countFor('all'), countFor('ai'), galleryFor('all').length, clipsFor('all').length].map((n) => String(n).padStart(2, '0'));
 
 export function Expertise() {
   const { t } = useI18n();

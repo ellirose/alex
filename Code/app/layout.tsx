@@ -19,9 +19,9 @@ const manrope = Manrope({
 });
 
 export const metadata: Metadata = {
-  title: 'Alex Lynn Buntrock — Full-Stack Web & Mobile Developer',
+  title: 'Alex Lynn Buntrock — Full-Stack Developer, Graphic Designer & Video Producer',
   description:
-    'Full-stack web and mobile developer in Santiago de Chile: websites, e-commerce, booking platforms, iOS/Android apps and AI integrations.',
+    'Full-stack developer, graphic designer and video producer in Santiago de Chile: websites, mobile apps and AI products, brand identities and commercial video.',
   icons: { icon: '/favicon.svg' },
 };
 

@@ -1,5 +1,7 @@
 # Alex Lynn Buntrock — Portfolio
 
+Full-stack developer, graphic designer and video producer.
+
 Next.js 15 (App Router) + Tailwind CSS 4 + TypeScript. A project-first, single-page portfolio in English,
 Brazilian Portuguese and Spanish, with a bright Chile-inspired design system.
 
